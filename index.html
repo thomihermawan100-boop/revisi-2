@@ -1357,7 +1357,7 @@
                     : rawDayEvents.filter(it => classifyColorCategory(it.color) === activeCategory);
 
                 const hasEvents = dayEvents.length > 0;
-                const headerBgClass = hasEvents ? 'maroon-header' : 'maroon-header-muted';
+                const headerBgClass = hasEvents ? 'maroon-header' : 'maroon-header-muted'
                 const cardRingClass = isTodayCell
                     ? 'border-[#C59B27] ring-2 ring-[#C59B27]/45 bg-white'
                     : (hasEvents ? 'border-stone-200/90 bg-white/95' : 'border-stone-200/70 bg-white/65');
@@ -2186,6 +2186,35 @@
                 safeCreateIcons();
             }
         }
+        function loadPersistedState() {
+  return fetch('https://api.github.com/gists/https://gist.github.com/thomihermawan100-boop/e9e438aaeead2652226745426f5aea23', {
+    headers: { 'Authorization': 'token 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' }
+  })
+  .then(response => response.json())
+  .then(data => {
+    const file = data.files['deadline'];
+    return file ? JSON.parse(file.content) : null;
+  })
+  .catch(() => null);
+}
+
+function persistSchedules(schedulesData, ownerName) {
+  fetch('https://api.github.com/gists/https://gist.github.com/thomihermawan100-boop/e9e438aaeead2652226745426f5aea23', {
+    method: 'PATCH',
+    headers: {
+      'Authorization': 'token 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',
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      files: {
+        'deadline': {
+          content: JSON.stringify(schedulesData)
+        }
+      }
+    })
+  });
+}
+
     </script>
 </body>
 </html>
